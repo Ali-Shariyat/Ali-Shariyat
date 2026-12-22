@@ -4,6 +4,10 @@
 
 Over **5+ years**, I have designed and shipped financial & tax platforms, management dashboards, and high-density web applications — with a strong focus on modular component architecture, complex forms & data tables, multilingual **RTL / PWA** interfaces, performance (**Lighthouse 95+**), and reliable delivery with **Playwright**, **Docker**, and **CI/CD**.
 
+<p align="center">
+  <img src="./dino-runner.svg" alt="Animated Frontend Dino Runner" width="100%" />
+</p>
+
 ---
 
 ### Tech Stack
