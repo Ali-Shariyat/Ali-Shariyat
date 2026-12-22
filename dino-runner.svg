@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 190" width="100%" role="img" aria-label="Animated Frontend Chrome Dino Runner">
+  <title>Frontend Dino Runner — Ali Shariyat</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --border: #e5e7eb;
+      --fg: #535353;
+      --fg-muted: #9aa0a6;
+      --accent: #2563eb;
+      --ground: #535353;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --border: #30363d;
+        --fg: #e6edf3;
+        --fg-muted: #6e7681;
+        --accent: #58a6ff;
+        --ground: #8b949e;
+      }
+    }
+
+    .card-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .px { fill: var(--fg); shape-rendering: crispEdges; }
+    .px-accent { fill: var(--accent); shape-rendering: crispEdges; }
+    .cloud { fill: var(--fg-muted); opacity: 0.38; shape-rendering: crispEdges; }
+    .ground-line { stroke: var(--ground); stroke-width: 2; }
+    .ground-dot { fill: var(--ground); opacity: 0.55; shape-rendering: crispEdges; }
+
+    .hud {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      fill: var(--fg-muted);
+    }
+    .hud-score { fill: var(--fg); }
+    .hud-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: var(--accent);
+    }
+
+    /* Dino jump synced EXACTLY to obstacles (6s loop, obstacles pass x=119 at ~24.5% and ~74.5%) */
+    .dino-jump {
+      animation: jumpCycle 6s ease-in-out infinite;
+    }
+    @keyframes jumpCycle {
+      0%, 17%   { transform: translateY(0); }
+      24.5%     { transform: translateY(-60px); }
+      32%       { transform: translateY(0); }
+
+      67%       { transform: translateY(0); }
+      74.5%     { transform: translateY(-60px); }
+      82%       { transform: translateY(0); }
+
+      100%      { transform: translateY(0); }
+    }
+
+    /* Alternating running legs */
+    .leg-a { animation: legToggleA 0.24s steps(1, end) infinite; }
+    .leg-b { animation: legToggleB 0.24s steps(1, end) infinite; }
+    @keyframes legToggleA {
+      0%, 49%  { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes legToggleB {
+      0%, 49%  { opacity: 0; }
+      50%, 100% { opacity: 1; }
+    }
+
+    /* Both obstacles share exact linear speed: 860 -> -160 over 6s */
+    .cactus-1 {
+      animation: moveObs 6s linear infinite;
+    }
+    .bug-obs {
+      animation: moveObs 6s linear -3s infinite;
+    }
+    @keyframes moveObs {
+      0%   { transform: translateX(860px); }
+      100% { transform: translateX(-160px); }
+    }
+
+    /* Scrolling ground dashes */
+    .ground-track {
+      animation: scrollGround 1.6s linear infinite;
+    }
+    @keyframes scrollGround {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-210px); }
+    }
+
+    /* Drifting clouds */
+    .cloud-1 { animation: driftCloud1 18s linear infinite; }
+    .cloud-2 { animation: driftCloud2 25s linear infinite; }
+    .cloud-3 { animation: driftCloud3 22s linear infinite; }
+    @keyframes driftCloud1 {
+      0%   { transform: translateX(880px); }
+      100% { transform: translateX(-120px); }
+    }
+    @keyframes driftCloud2 {
+      0%   { transform: translateX(520px); }
+      100% { transform: translateX(-320px); }
+    }
+    @keyframes driftCloud3 {
+      0%   { transform: translateX(1020px); }
+      100% { transform: translateX(-160px); }
+    }
+
+    /* Flying pixel bird */
+    .bird {
+      animation: flyBird 9s linear -3.5s infinite;
+    }
+    .wing-up { animation: wingA 0.36s steps(1, end) infinite; }
+    .wing-dn { animation: wingB 0.36s steps(1, end) infinite; }
+    @keyframes flyBird {
+      0%   { transform: translateX(920px); }
+      100% { transform: translateX(-140px); }
+    }
+    @keyframes wingA {
+      0%, 49%  { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes wingB {
+      0%, 49%  { opacity: 0; }
+      50%, 100% { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="stage">
+      <rect x="1" y="1" width="838" height="188" rx="10" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Frame -->
+  <rect class="card-bg" x="1" y="1" width="838" height="188" rx="10" />
+
+  <g clip-path="url(#stage)">
+    <!-- HUD -->
+    <text class="hud-tag" x="24" y="30">&lt;FRONTEND_RUNNER /&gt;</text>
+    <text class="hud" x="650" y="30">HI 00404</text>
+    <text class="hud hud-score" x="748" y="30">095+</text>
+
+    <!-- Clouds -->
+    <g class="cloud-1"><g transform="translate(0,48)">
+      <path class="cloud" d="M12 10h24v4h10v4H0v-4h6v-4h6z" />
+      <rect class="cloud" x="18" y="4" width="12" height="6" />
+    </g></g>
+    <g class="cloud-2"><g transform="translate(0,72)">
+      <path class="cloud" d="M10 8h28v4h8v4H0v-4h4V8h6z" />
+      <rect class="cloud" x="16" y="3" width="10" height="5" />
+    </g></g>
+    <g class="cloud-3"><g transform="translate(0,42)">
+      <path class="cloud" d="M8 8h20v4h8v3H0v-3h4V8h4z" />
+    </g></g>
+
+    <!-- Flying pixel pterodactyl -->
+    <g class="bird"><g transform="translate(0,78)">
+      <!-- Body & beak -->
+      <rect class="px" x="8" y="10" width="22" height="6" />
+      <rect class="px" x="0" y="10" width="10" height="4" />
+      <rect class="px" x="4" y="8" width="6" height="2" />
+      <rect class="px" x="26" y="12" width="10" height="4" />
+      <!-- Wing up -->
+      <g class="wing-up">
+        <rect class="px" x="14" y="2" width="8" height="8" />
+        <rect class="px" x="18" y="0" width="6" height="2" />
+      </g>
+      <!-- Wing down -->
+      <g class="wing-dn">
+        <rect class="px" x="14" y="16" width="8" height="6" />
+        <rect class="px" x="16" y="22" width="4" height="4" />
+      </g>
+    </g></g>
+
+    <!-- Ground Line & Scrolling Desert Pebbles -->
+    <line class="ground-line" x1="0" y1="156" x2="840" y2="156" />
+    <g class="ground-track">
+      <rect class="ground-dot" x="18"  y="163" width="14" height="2" />
+      <rect class="ground-dot" x="58"  y="168" width="6"  height="2" />
+      <rect class="ground-dot" x="95"  y="162" width="18" height="2" />
+      <rect class="ground-dot" x="148" y="169" width="8"  height="2" />
+      <rect class="ground-dot" x="185" y="164" width="10" height="2" />
+
+      <rect class="ground-dot" x="228" y="163" width="14" height="2" />
+      <rect class="ground-dot" x="268" y="168" width="6"  height="2" />
+      <rect class="ground-dot" x="305" y="162" width="18" height="2" />
+      <rect class="ground-dot" x="358" y="169" width="8"  height="2" />
+      <rect class="ground-dot" x="395" y="164" width="10" height="2" />
+
+      <rect class="ground-dot" x="438" y="163" width="14" height="2" />
+      <rect class="ground-dot" x="478" y="168" width="6"  height="2" />
+      <rect class="ground-dot" x="515" y="162" width="18" height="2" />
+      <rect class="ground-dot" x="568" y="169" width="8"  height="2" />
+      <rect class="ground-dot" x="605" y="164" width="10" height="2" />
+
+      <rect class="ground-dot" x="648" y="163" width="14" height="2" />
+      <rect class="ground-dot" x="688" y="168" width="6"  height="2" />
+      <rect class="ground-dot" x="725" y="162" width="18" height="2" />
+      <rect class="ground-dot" x="778" y="169" width="8"  height="2" />
+      <rect class="ground-dot" x="815" y="164" width="10" height="2" />
+
+      <rect class="ground-dot" x="858" y="163" width="14" height="2" />
+      <rect class="ground-dot" x="898" y="168" width="6"  height="2" />
+      <rect class="ground-dot" x="935" y="162" width="18" height="2" />
+      <rect class="ground-dot" x="988" y="169" width="8"  height="2" />
+      <rect class="ground-dot" x="1025" y="164" width="10" height="2" />
+    </g>
+
+    <!-- Obstacle 1: Classic Double Cactus -->
+    <g class="cactus-1"><g transform="translate(0,114)">
+      <!-- Tall cactus -->
+      <rect class="px" x="10" y="0" width="8" height="42" />
+      <rect class="px" x="2"  y="14" width="8" height="6" />
+      <rect class="px" x="2"  y="8"  width="5" height="10" />
+      <rect class="px" x="18" y="18" width="8" height="6" />
+      <rect class="px" x="21" y="10" width="5" height="12" />
+      <!-- Small cactus -->
+      <rect class="px" x="34" y="14" width="6" height="28" />
+      <rect class="px" x="29" y="24" width="5" height="4" />
+      <rect class="px" x="29" y="18" width="4" height="8" />
+      <rect class="px" x="40" y="22" width="5" height="4" />
+      <rect class="px" x="41" y="16" width="4" height="8" />
+    </g></g>
+
+    <!-- Obstacle 2: Tall Single Cactus -->
+    <g class="bug-obs"><g transform="translate(0,118)">
+      <rect class="px" x="8" y="0" width="8" height="38" />
+      <rect class="px" x="0" y="12" width="8" height="6" />
+      <rect class="px" x="0" y="4"  width="5" height="12" />
+      <rect class="px" x="16" y="16" width="8" height="6" />
+      <rect class="px" x="19" y="8"  width="5" height="12" />
+    </g></g>
+
+    <!-- Chrome Pixel Dino (positioned around x=100, feet on y=156) -->
+    <g transform="translate(96,104)">
+      <g class="dino-jump">
+        <!-- Head -->
+        <rect class="px" x="22" y="0"  width="22" height="14" />
+        <rect class="px" x="20" y="2"  width="2"  height="12" />
+        <rect class="px" x="44" y="2"  width="2"  height="8" />
+        <rect class="px" x="28" y="14" width="12" height="4" />
+        <!-- Eye (cutout using bg) -->
+        <rect x="27" y="4" width="4" height="4" style="fill: var(--bg);" />
+        <!-- Mouth notch -->
+        <rect x="34" y="11" width="10" height="2" style="fill: var(--bg);" />
+        <!-- Neck & Body -->
+        <rect class="px" x="18" y="14" width="16" height="10" />
+        <rect class="px" x="10" y="20" width="24" height="14" />
+        <rect class="px" x="6"  y="24" width="28" height="12" />
+        <rect class="px" x="12" y="36" width="18" height="6" />
+        <!-- Tail -->
+        <rect class="px" x="2"  y="22" width="8"  height="6" />
+        <rect class="px" x="0"  y="16" width="4"  height="12" />
+        <rect class="px" x="4"  y="28" width="6"  height="6" />
+        <!-- Little arm -->
+        <rect class="px" x="34" y="24" width="6"  height="4" />
+        <rect class="px" x="36" y="28" width="4"  height="4" />
+        <!-- Legs frame A -->
+        <g class="leg-a">
+          <rect class="px" x="12" y="42" width="5" height="10" />
+          <rect class="px" x="12" y="49" width="8" height="3" />
+          <rect class="px" x="25" y="42" width="5" height="6" />
+          <rect class="px" x="25" y="46" width="8" height="3" />
+        </g>
+        <!-- Legs frame B -->
+        <g class="leg-b">
+          <rect class="px" x="12" y="42" width="5" height="6" />
+          <rect class="px" x="12" y="46" width="8" height="3" />
+          <rect class="px" x="25" y="42" width="5" height="10" />
+          <rect class="px" x="25" y="49" width="8" height="3" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
